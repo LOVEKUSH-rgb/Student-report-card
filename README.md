@@ -86,30 +86,7 @@ It also calculates the overall class average and generates report cards that are
 
 ---
 
-## ⚙️ How the System Works
 
-The following diagram explains the complete workflow of the application.
-
-```mermaid
-flowchart TD
-    A([Start Application]) --> B[Enter Number of Students]
-    B --> C{Valid Student Count?}
-    C -- No --> B
-    C -- Yes --> D[Enter Student Details]
-    D --> E[Enter Five Subjects and Marks]
-    E --> F{Marks Between 0 and 100?}
-    F -- No --> E
-    F -- Yes --> G[Calculate Total Marks]
-    G --> H[Calculate Percentage]
-    H --> I[Assign Grade and Division]
-    I --> J[Compare Students and Calculate Ranks]
-    J --> K[Calculate Class Average]
-    K --> L[Display Report Cards]
-    L --> M[Save Reports to Text File]
-    M --> N([End])
-```
-
----
 
 ## 🧠 Academic Calculation Engine
 

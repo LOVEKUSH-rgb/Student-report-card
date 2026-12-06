@@ -2,63 +2,57 @@
 
 <div align="center">
 
-### A Smart Student Performance & Report Card Management System
+### Transforming Student Marks into Meaningful Academic Reports
 
-A console-based C++ application that automates student performance calculations, grading, ranking, and report card generation.
+A C++-based application that automates student report card generation, academic calculations, grading, ranking, and class performance analysis.
 
-<br>
-
-![Language](https://img.shields.io/badge/Language-C%2B%2B-blue?style=for-the-badge&logo=cplusplus)
-![Compiler](https://img.shields.io/badge/Compiler-GCC-orange?style=for-the-badge&logo=gnu)
-![IDE](https://img.shields.io/badge/IDE-VS%20Code-blue?style=for-the-badge&logo=visualstudiocode)
-![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
+![C++](https://img.shields.io/badge/Language-C++-blue?style=for-the-badge&logo=cplusplus)
+![OOP](https://img.shields.io/badge/Concept-OOP-purple?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-P147-orange?style=for-the-badge)
 
 </div>
 
 ---
 
-## 🚀 Project at a Glance
+## 📌 Project Overview
 
-| | |
-|:---|:---|
-| **Project Name** | School Report Card Generator |
-| **Project ID** | P147 |
-| **Language** | C++ |
-| **Application Type** | Console-Based |
-| **Maximum Students** | 10 |
-| **Subjects per Student** | 5 |
-| **Storage** | Text File (`reportcards.txt`) |
+The **School Report Card Generator** is designed to simplify the process of managing student academic performance.
 
-### 💡 What does it do?
+It takes student details and subject-wise marks as input and automatically generates individual report cards.
 
-The School Report Card Generator automates the process of preparing student report cards.
+The application calculates:
 
-Instead of manually calculating marks, percentages, grades, divisions, and ranks, the application performs these operations automatically.
+- Total marks
+- Percentage
+- Grades
+- Divisions
+- Student ranks
+- Overall class average
 
-It also calculates the overall class average and generates report cards that are saved in a text file.
+All generated report cards and the class summary are saved in a text file for future reference.
 
 ---
 
-## ✨ Features at a Glance
+## ✨ Key Features
 
 <table>
 <tr>
 <td width="50%">
 
 ### 👨‍🎓 Student Management
-- Student registration
-- Roll number and name
+- Student name and roll number
 - Multiple student records
 - Five subjects per student
+- Array of student objects
 
 </td>
 <td width="50%">
 
-### 📊 Academic Analysis
-- Total marks calculation
+### 📊 Academic Calculations
+- Automatic total calculation
 - Percentage calculation
-- Automatic grade assignment
-- Division calculation
+- Grade assignment
+- Division classification
 
 </td>
 </tr>
@@ -66,10 +60,10 @@ It also calculates the overall class average and generates report cards that are
 <td width="50%">
 
 ### 🏆 Ranking System
-- Compare student marks
-- Calculate individual ranks
-- Handle equal marks
-- Class average calculation
+- Compares student marks
+- Calculates individual ranks
+- Supports equal ranks
+- Identifies top performers
 
 </td>
 <td width="50%">
@@ -77,7 +71,7 @@ It also calculates the overall class average and generates report cards that are
 ### 📁 Report Generation
 - Individual report cards
 - Class performance summary
-- Text file generation
+- Automatic text file creation
 - Input validation
 
 </td>
@@ -86,13 +80,38 @@ It also calculates the overall class average and generates report cards that are
 
 ---
 
+## ⚙️ How the Project Works
 
+The following workflow represents the complete operation of the application.
 
-## 🧠 Academic Calculation Engine
+```mermaid
+flowchart TD
+    A([Start]) --> B[Enter Number of Students]
+    B --> C{Valid Count?}
+    C -- No --> B
+    C -- Yes --> D[Enter Student Details]
+    D --> E[Enter Five Subjects and Marks]
+    E --> F{Marks Between 0 and 100?}
+    F -- No --> E
+    F -- Yes --> G[Calculate Total Marks]
+    G --> H[Calculate Percentage]
+    H --> I[Assign Grade and Division]
+    I --> J[Calculate Student Ranks]
+    J --> K[Calculate Class Average]
+    K --> L[Display Report Cards]
+    L --> M[Save Reports in File]
+    M --> N([End])
+```
 
-Every student is evaluated using five subjects, each carrying a maximum of 100 marks.
+---
+
+## 📈 Academic Calculation Engine
+
+Each student is evaluated across **five subjects**, with each subject carrying a maximum of 100 marks.
 
 ### 1. Total Marks
+
+The total is calculated by adding marks obtained in all five subjects.
 
 \[
 Total = M_1 + M_2 + M_3 + M_4 + M_5
@@ -104,7 +123,7 @@ Total = M_1 + M_2 + M_3 + M_4 + M_5
 Percentage = \frac{Total}{500}\times100
 \]
 
-### 3. Grade Assignment
+### 3. Grade Classification
 
 | Percentage | Grade | Performance |
 |:---:|:---:|:---|
@@ -115,7 +134,7 @@ Percentage = \frac{Total}{500}\times100
 | 40–59.99% | D | Needs Improvement |
 | Below 40% | Fail | Not Passed |
 
-### 4. Division Assignment
+### 4. Division Classification
 
 | Percentage | Division |
 |:---:|:---|
@@ -128,55 +147,79 @@ Percentage = \frac{Total}{500}\times100
 
 ## 🏆 Student Ranking System
 
-The application compares the total marks of every student to determine their position in the class.
+The application compares the total marks of every student to determine their rank.
 
-**Example:**
+### Example of Student Rankings
 
 | Student | Total Marks | Percentage | Rank |
-|:---|---:|---:|---:|
-| Aman | 460 | 92% | 🥇 1 |
-| Rahul | 438 | 87.6% | 🥈 2 |
-| Priya | 410 | 82% | 🥉 3 |
+|:---|---:|---:|:---:|
+| Aman | 460/500 | 92% | 🥇 1 |
+| Rahul | 438/500 | 87.6% | 🥈 2 |
+| Priya | 410/500 | 82% | 🥉 3 |
 
-**Ranking logic:**
+### Ranking Logic
 
 ```mermaid
 flowchart TD
-    A[Select a Student] --> B[Set Initial Rank = 1]
-    B --> C[Compare with Every Other Student]
-    C --> D{Other Student Has Higher Marks?}
+    A[Select a Student] --> B[Set Rank = 1]
+    B --> C[Compare with Other Students]
+    C --> D{Does Another Student Have Higher Marks?}
     D -- Yes --> E[Increase Rank]
     D -- No --> F[Continue Comparison]
     E --> F
     F --> G{All Students Compared?}
     G -- No --> C
-    G -- Yes --> H[Save Student Rank]
+    G -- Yes --> H[Assign Final Rank]
 ```
 
-Students with equal total marks receive the same rank.
+**Important:** Students with equal total marks receive the same rank. The next rank follows competition ranking (for example, 1, 1, 3).
 
 ---
 
-## 📄 Sample Report Card
+## 📊 Class Performance Analysis
 
-Here is an illustrative example of the report card generated by the application.
+Along with individual report cards, the application calculates the overall academic performance of the class.
+
+### Class Average Marks
+
+\[
+Class\ Average = \frac{\sum Total\ Marks}{Number\ of\ Students}
+\]
+
+### Class Average Percentage
+
+\[
+Class\ Percentage = \frac{Class\ Average}{500}\times100
+\]
+
+The class summary contains:
+
+- Total number of students
+- Average marks of the class
+- Average class percentage
+
+---
+
+## 📄 Sample Generated Report Card
+
+The following is an illustrative example of the output generated by the application.
 
 ```text
-       SCHOOL REPORT CARD
-=================================
+          SCHOOL REPORT CARD
+=====================================
 
 Roll Number : 101
 Student Name: Rahul
 
----------------------------------
-SUBJECT             MARKS
----------------------------------
-Maths                 85
-English               90
-Science               88
-Computer              95
-Hindi                 80
----------------------------------
+-------------------------------------
+SUBJECT                 MARKS
+-------------------------------------
+Maths                     85
+English                   90
+Science                   88
+Computer                  95
+Hindi                     80
+-------------------------------------
 
 Total Marks : 438 / 500
 Percentage  : 87.60%
@@ -184,196 +227,141 @@ Grade       : A
 Division    : First Division
 Rank        : 2
 
-=================================
+=====================================
 ```
 
-### 📈 Class Performance Analysis
+### Class Summary
 
-The program also calculates:
+```text
+=====================================
+          CLASS SUMMARY
+=====================================
 
-- Total number of students.
-- Average marks of the class.
-- Average class percentage.
+Total Students             : 3
+Class Average Marks        : 436.00 / 500
+Class Average Percentage   : 87.20%
 
-\[
-Class\ Average = \frac{\sum Total\ Marks}{Number\ of\ Students}
-\]
+=====================================
+```
 
 ---
 
 ## 🏗️ Project Architecture
 
-The project follows a simple class-based structure.
+The project uses a class-based structure to organize student information and academic operations.
 
 ```mermaid
 flowchart TD
-    A[main.cpp] --> B[Subject Structure]
+    A[School Report Card Generator] --> B[Subject Structure]
     A --> C[Student Class]
-    C --> D[Student Information]
-    C --> E[Subject Array]
-    C --> F[Calculation Functions]
-    C --> G[Display Functions]
-    A --> H[Ranking System]
-    A --> I[Class Average]
-    A --> J[File Handling]
-    J --> K[(reportcards.txt)]
+    A --> D[Main Function]
+
+    B --> E[Subject Name]
+    B --> F[Subject Marks]
+
+    C --> G[Student Details]
+    C --> H[Subject Array]
+    C --> I[Calculation Functions]
+    C --> J[Display Functions]
+
+    D --> K[Student Input]
+    D --> L[Ranking Calculation]
+    D --> M[Class Average]
+    D --> N[File Handling]
+
+    N --> O[(reportcards.txt)]
 ```
 
-### 📂 Folder Structure
+### Main Components
 
-```text
-School-Report-Card-Generator/
-│
-├── main.cpp
-├── README.md
-└── reportcards.txt
-```
-
-`reportcards.txt` is automatically generated when the application successfully saves the report cards.
+| Component | Responsibility |
+|:---|:---|
+| `Subject` Structure | Stores subject name and marks |
+| `Student` Class | Manages individual student records |
+| `calculateTotal()` | Calculates total marks |
+| `calculatePercentage()` | Calculates percentage |
+| `calculateGrade()` | Assigns academic grade |
+| `calculateDivision()` | Determines division |
+| `display()` | Displays report card |
+| Ranking Logic | Determines student positions |
+| File Handling | Saves report cards and class summary |
 
 ---
 
-## 💻 Technologies & Concepts
+## 🧠 C++ Concepts Implemented
 
-### Technologies
-
-| Technology | Purpose |
+| Concept | How It Is Used |
 |:---|:---|
-| C++ | Core programming language |
-| GCC / G++ | Compilation |
-| Visual Studio Code | Development environment |
-| File Handling | Saving report cards |
-
-### C++ Concepts Implemented
-
-| Concept | Application |
-|:---|:---|
-| Structures | Subject information |
-| Classes and Objects | Student management |
-| Encapsulation | Private and public members |
-| Arrays | Subject storage |
-| Array of Objects | Multiple students |
-| Member Functions | Student operations |
-| Function Overloading | Multiple `display()` functions |
-| Compile-Time Polymorphism | Function overloading |
+| Structures | Stores subject information |
+| Classes and Objects | Organizes student records |
+| Encapsulation | Protects private student data |
+| Arrays | Stores five subjects per student |
+| Array of Objects | Manages multiple students |
+| Member Functions | Performs student operations |
+| Function Overloading | Provides multiple `display()` forms |
+| Compile-Time Polymorphism | Demonstrated through overloading |
 | Loops | Repeated input and calculations |
-| Conditional Statements | Grade and division |
-| File Handling | `ofstream` |
-| Input Validation | `do-while` loops |
+| Conditional Statements | Grade and division decisions |
+| File Handling | Saves reports using `ofstream` |
+| Input Validation | Checks student count and marks |
 
 ---
 
-## ⚡ Getting Started
+## 📁 Generated File
 
-Follow these steps to run the project on your computer.
+The application automatically generates:
 
-### Prerequisites
+**`reportcards.txt`**
 
-- C++ compiler (GCC / MinGW)
-- Visual Studio Code
-- Basic terminal access
+This file contains:
 
-### 1. Clone the Repository
+1. Individual report cards of all entered students.
+2. Subject-wise marks.
+3. Total marks and percentage.
+4. Grades and divisions.
+5. Student ranks.
+6. Overall class summary.
 
-```bash
-git clone <your-repository-url>
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
-cd School-Report-Card-Generator
-```
-
-### 3. Compile the Program
-
-```bash
-g++ main.cpp -o main
-```
-
-### 4. Execute the Program
-
-**Windows PowerShell:**
-
-```powershell
-.\main.exe
-```
-
-**Linux / macOS:**
-
-```bash
-./main
-```
-
-### 5. View Generated Reports
-
-After successful execution, the application creates:
-
-```text
-reportcards.txt
-```
-
-On Windows PowerShell, view its contents using:
-
-```powershell
-Get-Content reportcards.txt
-```
-
----
-
-## 🧪 Input Validation
-
-The application includes basic validation to maintain accurate student records.
-
-| Input | Validation |
-|:---|:---|
-| Number of students | 1 to 10 |
-| Subject marks | 0 to 100 |
-| Subject count | Exactly 5 per student |
+The file is created or overwritten when the application saves a new set of reports.
 
 ---
 
 ## 🔮 Future Improvements
 
-This project can be extended with additional functionality:
+The project can be extended with the following features:
 
-- [ ] Graphical User Interface (GUI)
-- [ ] Unlimited student records using vectors
+- [ ] Search students by name or roll number across all records
+- [ ] Update and delete student records
+- [ ] Support unlimited students using vectors
 - [ ] Dynamic subject management
-- [ ] Search, edit, and delete student records
-- [ ] Permanent student record retrieval
-- [ ] PDF report card generation
-- [ ] Improved input validation and error handling
+- [ ] Load previously saved records
+- [ ] Generate PDF report cards
+- [ ] Graphical representation of student performance
 - [ ] Database integration
 
 ---
 
-## 🎯 Learning Outcomes
+## 🎯 Project Outcomes
 
-Through this project, I gained practical experience in:
+This project demonstrates how fundamental C++ programming concepts can be combined to build a practical application.
 
-- Designing class-based C++ applications.
-- Understanding encapsulation and compile-time polymorphism.
-- Working with arrays of objects.
-- Implementing real-world calculations.
-- Comparing student performance using ranking logic.
-- Managing files using C++ file streams.
-- Building a complete console-based application.
+It provides hands-on implementation of:
 
----
-
-## 👨‍💻 Author
-
-**Your Name**
-
-C++ Developer | OOP Learner
+- Object-oriented programming
+- Data organization using structures and classes
+- Encapsulation and function overloading
+- Arrays and arrays of objects
+- Academic calculations and ranking algorithms
+- File handling and report generation
 
 ---
 
 <div align="center">
 
-### ⭐ If you find this project interesting, consider giving it a star!
+### ⭐ School Report Card Generator
 
-**Built with C++ | School Report Card Generator (P147)**
+**Project P147 | Built with C++**
+
+*Making student performance calculation simple, organized, and automatic.*
 
 </div>

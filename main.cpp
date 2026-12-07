@@ -20,13 +20,10 @@ private:
     int rank = 0;
 
 public:
-    void setRollNumber(int roll)
+
+    void setStudent(int roll, string name)
     {
         rollNumber = roll;
-    }
-
-    void setName(string name)
-    {
         studentName = name;
     }
 
@@ -41,9 +38,14 @@ public:
         rank = r;
     }
 
-    int getRank()
+    int getRollNumber()
     {
-        return rank;
+        return rollNumber;
+    }
+
+    string getName()
+    {
+        return studentName;
     }
 
     int calculateTotal()
@@ -113,8 +115,8 @@ public:
         out << "\nTotal Marks: " << calculateTotal() << "/500" << endl;
 
         out << fixed << setprecision(2);
-        out << "Percentage: " << calculatePercentage() << "%" << endl;
 
+        out << "Percentage: " << calculatePercentage() << "%" << endl;
         out << "Grade: " << calculateGrade() << endl;
         out << "Division: " << calculateDivision() << endl;
         out << "Rank: " << rank << endl;
@@ -144,66 +146,8 @@ public:
     }
 };
 
-int main()
+void calculateRanks(Student students[], int n)
 {
-    Student students[10];
-
-    int n;
-
-    do
-    {
-        cout << "Enter number of students (1-10): ";
-        cin >> n;
-
-        if (n < 1 || n > 10)
-        {
-            cout << "Invalid number! Please enter between 1 and 10.\n";
-        }
-
-    } while (n < 1 || n > 10);
-
-    for (int i = 0; i < n; i++)
-    {
-        int roll;
-        string name;
-
-        cout << "\nEnter details of student " << i + 1 << endl;
-
-        cout << "Enter roll number: ";
-        cin >> roll;
-
-        cin.ignore();
-
-        cout << "Enter student name: ";
-        getline(cin, name);
-
-        students[i].setRollNumber(roll);
-        students[i].setName(name);
-
-        for (int j = 0; j < 5; j++)
-        {
-            string subject;
-            int marks;
-
-            cout << "\nEnter subject name: ";
-            cin >> subject;
-
-            do
-            {
-                cout << "Enter marks (0-100): ";
-                cin >> marks;
-
-                if (marks < 0 || marks > 100)
-                {
-                    cout << "Invalid marks! Enter marks between 0 and 100.\n";
-                }
-
-            } while (marks < 0 || marks > 100);
-
-            students[i].setSubject(j, subject, marks);
-        }
-    }
-
     for (int i = 0; i < n; i++)
     {
         int currentRank = 1;
@@ -219,62 +163,262 @@ int main()
 
         students[i].setRank(currentRank);
     }
+}
 
-    int classTotal = 0;
-
+bool rollExists(Student students[], int n, int roll)
+{
     for (int i = 0; i < n; i++)
     {
-        classTotal += students[i].calculateTotal();
+        if (students[i].getRollNumber() == roll)
+        {
+            return true;
+        }
     }
 
-    double classAverage = (classTotal / (double)n);
-    double classPercentage = (classAverage / 500.0) * 100;
+    return false;
+}
 
-    cout << "\n\n========== ALL STUDENT REPORT CARDS ==========\n";
+void addStudent(Student students[], int &n)
+{
+    if (n >= 10)
+    {
+        cout << "\nStudent limit reached!\n";
+        return;
+    }
+
+    int roll;
+    string name;
+
+    cout << "\nEnter Roll Number: ";
+    cin >> roll;
+
+    if (rollExists(students, n, roll))
+    {
+        cout << "\nRoll Number already exists!\n";
+        return;
+    }
+
+    cin.ignore();
+
+    cout << "Enter Student Name: ";
+    getline(cin, name);
+
+    students[n].setStudent(roll, name);
+
+    for (int i = 0; i < 5; i++)
+    {
+        string subject;
+        int marks;
+
+        cout << "\nEnter Subject Name: ";
+        getline(cin, subject);
+
+        do
+        {
+            cout << "Enter Marks (0-100): ";
+            cin >> marks;
+
+            if (marks < 0 || marks > 100)
+            {
+                cout << "Invalid marks! Try again.\n";
+            }
+
+        } while (marks < 0 || marks > 100);
+
+        cin.ignore();
+
+        students[n].setSubject(i, subject, marks);
+    }
+
+    n++;
+
+    calculateRanks(students, n);
+
+    cout << "\nStudent Added Successfully!\n";
+}
+
+void displayStudents(Student students[], int n)
+{
+    if (n == 0)
+    {
+        cout << "\nNo student records available!\n";
+        return;
+    }
+
+    calculateRanks(students, n);
 
     for (int i = 0; i < n; i++)
     {
         students[i].display();
     }
+}
 
-    cout << "\n========== CLASS SUMMARY ==========\n";
+void searchByRoll(Student students[], int n)
+{
+    int roll;
 
-    cout << "Total Students: " << n << endl;
-    cout << "Class Average Marks: " << fixed << setprecision(2)
-         << classAverage << "/500" << endl;
-    cout << "Class Average Percentage: "
-         << classPercentage << "%" << endl;
+    cout << "\nEnter Roll Number to Search: ";
+    cin >> roll;
 
-    ofstream reportFile("reportcards.txt");
-
-    if (reportFile.is_open())
+    for (int i = 0; i < n; i++)
     {
-        reportFile << "SCHOOL REPORT CARD GENERATOR\n";
-
-        for (int i = 0; i < n; i++)
+        if (students[i].getRollNumber() == roll)
         {
-            students[i].display(reportFile);
+            students[i].display(roll);
+            return;
+        }
+    }
+
+    cout << "\nStudent Not Found!\n";
+}
+
+void searchByName(Student students[], int n)
+{
+    string name;
+
+    cin.ignore();
+
+    cout << "\nEnter Student Name to Search: ";
+    getline(cin, name);
+
+    bool found = false;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (students[i].getName() == name)
+        {
+            students[i].display(name);
+            found = true;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "\nStudent Not Found!\n";
+    }
+}
+
+void saveStudents(Student students[], int n)
+{
+    ofstream file("reportcards.txt");
+
+    if (!file.is_open())
+    {
+        cout << "\nUnable to open file!\n";
+        return;
+    }
+
+    calculateRanks(students, n);
+
+    file << "SCHOOL REPORT CARD GENERATOR\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        students[i].display(file);
+    }
+
+    file.close();
+
+    cout << "\nStudent Records Saved Successfully!\n";
+}
+
+void deleteStudent(Student students[], int &n)
+{
+    if (n == 0)
+    {
+        cout << "\nNo student records available!\n";
+        return;
+    }
+
+    int roll;
+
+    cout << "\nEnter Roll Number to Delete: ";
+    cin >> roll;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (students[i].getRollNumber() == roll)
+        {
+            for (int j = i; j < n - 1; j++)
+            {
+                students[j] = students[j + 1];
+            }
+
+            n--;
+
+            calculateRanks(students, n);
+
+            cout << "\nStudent Deleted Successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nStudent Not Found!\n";
+}
+
+int main()
+{
+    Student students[10];
+
+    int n = 0;
+    int choice;
+
+    do
+    {
+        cout << "\n========== SCHOOL REPORT CARD GENERATOR ==========\n";
+
+        cout << "1. Add Student\n";
+        cout << "2. Display All Students\n";
+        cout << "3. Search Student by Roll Number\n";
+        cout << "4. Search Student by Name\n";
+        cout << "5. Save Students in File\n";
+        cout << "6. Delete Student\n";
+        cout << "7. Exit\n";
+
+        cout << "\nEnter Your Choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            addStudent(students, n);
+            break;
+
+        case 2:
+            displayStudents(students, n);
+            break;
+
+        case 3:
+            if (n == 0)
+                cout << "\nNo student records available!\n";
+            else
+                searchByRoll(students, n);
+            break;
+
+        case 4:
+            if (n == 0)
+                cout << "\nNo student records available!\n";
+            else
+                searchByName(students, n);
+            break;
+
+        case 5:
+            saveStudents(students, n);
+            break;
+
+        case 6:
+            deleteStudent(students, n);
+            break;
+
+        case 7:
+            cout << "\nThank You for Using School Report Card Generator!\n";
+            break;
+
+        default:
+            cout << "\nInvalid Choice! Please Try Again.\n";
         }
 
-        reportFile << "\n========== CLASS SUMMARY ==========\n";
-        reportFile << "Total Students: " << n << endl;
-
-        reportFile << fixed << setprecision(2);
-
-        reportFile << "Class Average Marks: "
-                   << classAverage << "/500" << endl;
-
-        reportFile << "Class Average Percentage: "
-                   << classPercentage << "%" << endl;
-
-        reportFile.close();
-
-        cout << "\nReport cards successfully saved in reportcards.txt\n";
-    }
-    else
-    {
-        cout << "\nError: Unable to create reportcards.txt\n";
-    }
+    } while (choice != 7);
 
     return 0;
 }
